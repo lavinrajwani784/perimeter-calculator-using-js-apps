@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perimeter Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Rectangle Perimeter Calculator</h2>
+
+    <label for="length">Length:</label><br>
+    <input type="number" id="length" placeholder="Enter length"><br>
+
+    <label for="width">Width:</label><br>
+    <input type="number" id="width" placeholder="Enter width"><br>
+
+    <button onclick="calculatePerimeter()">Calculate Perimeter</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculatePerimeter() {
+            // Get values from the input fields
+            let length = parseFloat(document.getElementById("length").value);
+            let width = parseFloat(document.getElementById("width").value);
+
+            // Check if inputs are valid numbers
+            if (isNaN(length) || isNaN(width) || length <= 0 || width <= 0) {
+                document.getElementById("result").innerText = "Please enter valid positive numbers.";
+                return;
+            }
+
+            // Formula: 2 * (length + width)
+            let perimeter = 2 * (length + width);
+
+            // Display the result
+            document.getElementById("result").innerText = "Perimeter: " + perimeter;
+        }
+    </script>
+
+</body>
+</html>
